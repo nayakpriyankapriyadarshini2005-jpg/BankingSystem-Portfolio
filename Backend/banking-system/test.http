@@ -1,0 +1,193 @@
+//create new account
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+    "accountNumber": 2002,
+    "accountHolderName": "sinu",
+    "pin": 2005,
+    "balance": 500
+}
+
+
+### Deposit Money
+POST http://localhost:8080/accounts/2002/deposit
+Content-Type: application/json
+
+{
+    "amount": 500
+     //"amount": -500
+}
+
+### Withdraw Money
+POST http://localhost:8080/accounts/2002/withdraw
+Content-Type: application/json
+
+{
+    "amount": 300
+    //"amount": -300
+}
+
+### Get Transaction History
+GET http://localhost:8080/accounts/2001/transactions
+
+
+### Deposit Money
+POST http://localhost:8080/accounts/2001/deposit
+Content-Type: application/json
+
+{
+    "amount": 500
+}
+
+### Withdraw Money
+POST http://localhost:8080/accounts/2001/withdraw
+Content-Type: application/json
+
+{
+    "amount": 200
+}
+
+### Transaction History
+GET http://localhost:8080/accounts/2001/transactions
+
+
+### Transfer money
+POST http://localhost:8080/transfer
+Content-Type: application/json
+
+{
+    "senderAccountNumber": 1002,
+    "receiverAccountNumber": 1034,
+    //"receiverAccountNumber": 1001,
+    //"senderAccountNumber": 1002,
+    //"receiverAccountNumber": 1002,
+    "amount": 500
+    //"amount": 9876
+    //"amount": 0
+}
+
+### Check sender
+GET http://localhost:8080/accounts/1001
+
+### Check receiver
+GET http://localhost:8080/accounts/1002
+
+### Sender transactions
+GET http://localhost:8080/accounts/1001/transactions
+
+### Receiver transactions
+GET http://localhost:8080/accounts/1002/transactions
+
+### Check sender balance
+GET http://localhost:8080/accounts/1001
+
+
+### Transfer to invalid account
+POST http://localhost:8080/transfer
+Content-Type: application/json
+
+{
+    "senderAccountNumber": 1001,
+    "receiverAccountNumber": 9999,
+    "amount": 500
+}
+
+### Invalid deposit
+POST http://localhost:8080/accounts/1001/deposit
+Content-Type: application/json
+
+{
+    "amount": -500
+}
+
+### Invalid withdrawal
+POST http://localhost:8080/accounts/1001/withdraw
+Content-Type: application/json
+
+{
+    "amount": -500
+}
+
+### Login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "accountNumber": 1001,
+    "pin": 1234
+}
+
+### Login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "accountNumber": 1001,
+    "pin": 4321
+}
+
+### Delete account
+DELETE http://localhost:8080/accounts/2001
+
+### Check deleted account
+GET http://localhost:8080/accounts/2001
+
+### Create account
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+    "accountNumber": 2001,
+    "accountHolderName": "Priyanka",
+    "pin": 1234,
+    "balance": 1000
+}
+### Negative balance test
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+    "accountNumber": 3001,
+    "accountHolderName": "TestUser",
+    "pin": 1234,
+    "balance": -500
+}
+### Invalid PIN
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+    "accountNumber": 3002,
+    "accountHolderName": "TestUser",
+    "pin": 123,
+    "balance": 1000
+}
+### Empty name
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+    "accountNumber": 3003,
+    "accountHolderName": "",
+    "pin": 1234,
+    "balance": 1000
+}
+
+### Valid login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "accountNumber": 2001,
+    "pin": 1232
+}
+
+### Invalid PIN
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "accountNumber": 2001,
+    "pin": 854
+}

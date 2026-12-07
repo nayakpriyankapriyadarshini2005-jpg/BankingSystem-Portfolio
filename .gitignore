@@ -1,0 +1,11 @@
+
+# Backend - Spring Boot
+Backend/target/
+Backend/src/main/resources/application.properties
+
+# Frontend - React
+Frontend/node_modules/
+Frontend/dist/
+
+# Editor files
+.vscode/
